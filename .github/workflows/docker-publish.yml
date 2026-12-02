@@ -1,3 +1,4 @@
+
 name: Publicar imagem Docker
 
 on:
@@ -10,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar código do repositório
+      - name: Baixar codigo do repositorio
         uses: actions/checkout@v4
 
       - name: Configurar Docker Buildx
@@ -19,11 +20,11 @@ jobs:
       - name: Verificar credenciais
         run: |
           if [ -z "$DOCKER_USER" ]; then
-            echo "ERRO: usuário não recebido"
+            echo "ERRO: usuario nao recebido"
             exit 1
           fi
           if [ -z "$DOCKER_TOKEN" ]; then
-            echo "ERRO: token não recebido"
+            echo "ERRO: token nao recebido"
             exit 1
           fi
           echo "As duas credenciais foram recebidas."
@@ -37,7 +38,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-            - name: Construir e publicar imagem
+      - name: Construir e publicar imagem
         uses: docker/build-push-action@v6
         with:
           context: .
